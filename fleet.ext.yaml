@@ -1,0 +1,22 @@
+schema: 1
+id: org.fleet.diskcleanup
+name: Disk Cleanup
+description: Report error, stalled, and missing torrents with suggested cleanup actions.
+version: 1.0.0
+api: ">=1.0.0 <2.0.0"
+engines:
+  - rtorrent
+capabilities:
+  - storage.read
+  - storage.write
+  - torrents.read
+  - torrents.actions
+  - files.read
+  - http.fetch
+frontend:
+  type: declarative
+  entry: ui/extension.json
+backend:
+  type: process
+  executable: bin/diskcleanup-worker
+  protocol: jsonrpc-2

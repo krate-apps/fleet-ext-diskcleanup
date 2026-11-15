@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "extensionId": "org.fleet.diskcleanup",
+  "pages": [
+    {
+      "id": "diskcleanup",
+      "title": "Disk Cleanup",
+      "route": "/ext/org.fleet.diskcleanup/diskcleanup"
+    }
+  ],
+  "actions": [
+    {
+      "id": "scan-now",
+      "label": "Scan library health",
+      "target": "global",
+      "primary": true
+    },
+    {
+      "id": "list-report",
+      "label": "Show report",
+      "target": "global"
+    },
+    {
+      "id": "clear-report",
+      "label": "Clear report",
+      "target": "global",
+      "confirm": true,
+      "danger": true
+    }
+  ],
+  "panels": [
+    {
+      "id": "diskcleanup",
+      "title": "Disk Cleanup",
+      "placement": "settings"
+    }
+  ],
+  "forms": [
+    {
+      "id": "janitor-settings",
+      "title": "Disk Cleanup — library health",
+      "fields": [
+        {
+          "name": "enabled",
+          "label": "Enabled (auto poll)",
+          "kind": "boolean",
+          "help": "Master switch for this worker."
+        },
+        {
+          "name": "intervalSec",
+          "label": "Poll interval (seconds)",
+          "kind": "number",
+          "required": true,
+          "help": "How often the worker wakes up.",
+          "placeholder": "60",
+          "advanced": true
+        },
+        {
+          "name": "stalledSec",
+          "label": "Stalled after (seconds at 0 down rate)",
+          "kind": "number",
+          "required": true
+        },
+        {
+          "name": "scanOrphans",
+          "label": "Scan orphans under download roots (bounded)",
+          "kind": "boolean"
+        },
+        {
+          "name": "orphanMaxEntries",
+          "label": "Orphan scan max entries",
+          "kind": "number"
+        },
+        {
+          "name": "orphanMaxDepth",
+          "label": "Orphan scan max depth",
+          "kind": "number"
+        },
+        {
+          "name": "notifyURL",
+          "label": "Optional webhook URL for report summary",
+          "kind": "url",
+          "placeholder": "https://ntfy.sh/topic"
+        },
+        {
+          "name": "notifyOnChange",
+          "label": "Notifications on any report change",
+          "kind": "boolean"
+        }
+      ],
+      "description": "Find orphaned files and leftover incomplete data."
+    },
+    {
+      "id": "janitor-apply",
+      "title": "Apply suggested action (primary client)",
+      "fields": [
+        {
+          "name": "hash",
+          "label": "Torrent hash",
+          "kind": "text",
+          "required": true,
+          "placeholder": "infohash…"
+        },
+        {
+          "name": "action",
+          "label": "Action (hash | pause | erase)",
+          "kind": "text",
+          "required": true
+        },
+        {
+          "name": "confirm",
+          "label": "Confirm erase (required for erase)",
+          "kind": "boolean",
+          "advanced": true
+        }
+      ],
+      "description": "Adjust Apply suggested action (primary client) — essentials first, extras under More options."
+    }
+  ]
+}
