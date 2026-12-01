@@ -1,28 +1,28 @@
 {
-  "schema": 1,
+  "schema": 2,
   "extensionId": "org.fleet.diskcleanup",
   "pages": [
     {
       "id": "diskcleanup",
-      "title": "Disk Cleanup",
+      "title": "pages.diskcleanup.title",
       "route": "/ext/org.fleet.diskcleanup/diskcleanup"
     }
   ],
   "actions": [
     {
       "id": "scan-now",
-      "label": "Scan library health",
+      "label": "actions.scan-now.label",
       "target": "global",
       "primary": true
     },
     {
       "id": "list-report",
-      "label": "Show report",
+      "label": "actions.list-report.label",
       "target": "global"
     },
     {
       "id": "clear-report",
-      "label": "Clear report",
+      "label": "actions.clear-report.label",
       "target": "global",
       "confirm": true,
       "danger": true
@@ -31,90 +31,90 @@
   "panels": [
     {
       "id": "diskcleanup",
-      "title": "Disk Cleanup",
+      "title": "panels.diskcleanup.title",
       "placement": "settings"
     }
   ],
   "forms": [
     {
       "id": "janitor-settings",
-      "title": "Disk Cleanup — library health",
+      "title": "forms.janitor-settings.title",
       "fields": [
         {
           "name": "enabled",
-          "label": "Enabled (auto poll)",
+          "label": "forms.janitor-settings.fields.enabled.label",
           "kind": "boolean",
-          "help": "Master switch for this worker."
+          "help": "forms.janitor-settings.fields.enabled.help"
         },
         {
           "name": "intervalSec",
-          "label": "Poll interval (seconds)",
+          "label": "forms.janitor-settings.fields.intervalSec.label",
           "kind": "number",
           "required": true,
-          "help": "How often the worker wakes up.",
-          "placeholder": "60",
+          "help": "forms.janitor-settings.fields.intervalSec.help",
+          "placeholder": "forms.janitor-settings.fields.intervalSec.placeholder",
           "advanced": true
         },
         {
           "name": "stalledSec",
-          "label": "Stalled after (seconds at 0 down rate)",
+          "label": "forms.janitor-settings.fields.stalledSec.label",
           "kind": "number",
           "required": true
         },
         {
           "name": "scanOrphans",
-          "label": "Scan orphans under download roots (bounded)",
+          "label": "forms.janitor-settings.fields.scanOrphans.label",
           "kind": "boolean"
         },
         {
           "name": "orphanMaxEntries",
-          "label": "Orphan scan max entries",
+          "label": "forms.janitor-settings.fields.orphanMaxEntries.label",
           "kind": "number"
         },
         {
           "name": "orphanMaxDepth",
-          "label": "Orphan scan max depth",
+          "label": "forms.janitor-settings.fields.orphanMaxDepth.label",
           "kind": "number"
         },
         {
           "name": "notifyURL",
-          "label": "Optional webhook URL for report summary",
+          "label": "forms.janitor-settings.fields.notifyURL.label",
           "kind": "url",
-          "placeholder": "https://ntfy.sh/topic"
+          "placeholder": "forms.janitor-settings.fields.notifyURL.placeholder"
         },
         {
           "name": "notifyOnChange",
-          "label": "Notifications on any report change",
+          "label": "forms.janitor-settings.fields.notifyOnChange.label",
           "kind": "boolean"
         }
       ],
-      "description": "Find orphaned files and leftover incomplete data."
+      "description": "forms.janitor-settings.description"
     },
     {
       "id": "janitor-apply",
-      "title": "Apply suggested action (primary client)",
+      "title": "forms.janitor-apply.title",
       "fields": [
         {
           "name": "hash",
-          "label": "Torrent hash",
+          "label": "forms.janitor-apply.fields.hash.label",
           "kind": "text",
           "required": true,
-          "placeholder": "infohash…"
+          "placeholder": "forms.janitor-apply.fields.hash.placeholder"
         },
         {
           "name": "action",
-          "label": "Action (hash | pause | erase)",
+          "label": "forms.janitor-apply.fields.action.label",
           "kind": "text",
           "required": true
         },
         {
           "name": "confirm",
-          "label": "Confirm erase (required for erase)",
+          "label": "forms.janitor-apply.fields.confirm.label",
           "kind": "boolean",
           "advanced": true
         }
       ],
-      "description": "Adjust Apply suggested action (primary client) — essentials first, extras under More options."
+      "description": "forms.janitor-apply.description"
     }
   ]
 }
